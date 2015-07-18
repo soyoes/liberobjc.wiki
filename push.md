@@ -1,3 +1,5 @@
+## Configuration
+
 1: keychain->[Keychain access]->[Certificates Assistants]->[Request ...]->{email:YOURs, name:APPNAME}->\[save to disk\] (F1.csr)
   * DON'T through away F1.csr, it can be used while renew a year later.
 
@@ -20,7 +22,7 @@ openssl pkcs12 -nocerts -out myapp_key.pem -in myapp.p12
 
 7: combine F4 & F5, and u will get F6.pem
 ```Bash
-cat myapp_cert.pem myapp_key.pem > ck.pem
+cat myapp_cert.pem myapp_key.pem > ck_dev.pem
 ```
 
 8: test connection
@@ -29,3 +31,14 @@ openssl s_client -connect gateway.sandbox.push.apple.com:2195 -cert myapp_cert.p
 ```
 
 9: the provisioning file,make sure ur provisioning file using the cert u just made.
+
+10: make a distribute version certificate with the same steps (F7.pem, ck.pem). & add it to the provisioning file. if your want to distribute with testflight.
+
+## Coding - iOS
+
+
+
+## Coding - Server(PHP)
+
+* developing mode using ssl://gateway.sandbox.push.apple.com:2195 + your ck_dev.pem(F6.pem), 
+* when u publish (such as testflight) u need to use ssl://gateway.push.apple.com:2195 + your ck.pem(F7.pem),
